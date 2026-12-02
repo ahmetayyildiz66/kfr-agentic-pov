@@ -39,31 +39,20 @@ class ExtractionService:
     ) -> str:
 
         return f"""
-        Extract the water observation from the following document data.
+        Extract the water value and its unit from the source text.
 
-        Use only the provided document data.
-        Do not invent or infer missing information.
+        Use only the provided text.
 
-        If both the numeric value and unit can be reliably determined,
-        return a successful extraction result.
+        Do not convert the unit.
+        Do not calculate or normalize the value.
+        Do not guess missing information.
 
-        If the value or unit cannot be reliably determined,
-        do not guess.
-        Return an abstained extraction result with the appropriate
-        abstention reason and detail.
+        If both the value and unit can be reliably determined,
+        return a successful result.
 
-        DOCUMENT ID:
-        {source.document_id}
+        If either cannot be reliably determined,
+        return an abstained result with a reason.
 
-        PAGE:
-        {source.page}
-
-        TEXT:
+        SOURCE TEXT:
         {source.text}
-
-        BOUNDING BOX:
-        left={source.bounding_box.left}
-        top={source.bounding_box.top}
-        width={source.bounding_box.width}
-        height={source.bounding_box.height}
         """
