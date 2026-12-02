@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 
 from src.models.unit import Unit
+from src.models.source_reference import SourceReference
 
 
 class ExtractedObservation(BaseModel):
@@ -11,21 +12,12 @@ class ExtractedObservation(BaseModel):
 
     unit: Unit
 
-    source_text: str = Field(
-        min_length=1,
-        description="Verbatim text supporting the extracted value"
-    )
-
-    page: int = Field(
-        ge=1,
-        description="Page containing the extracted value"
-    )
+    source: SourceReference
 
     confidence: float | None = Field(
         default=None,
         ge=0,
-        le=1,
-        description="Extraction confidence between 0 and 1"
+        le=1
     )
 
     requires_review: bool = False
