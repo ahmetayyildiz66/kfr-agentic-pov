@@ -3,7 +3,9 @@ import os
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
-from src.models.extracted_observation import ExtractedObservation
+from src.models.source_reference import SourceReference
+from src.models.bounding_box import BoundingBox
+from services.extraction_service import ExtractionService
 
 
 load_dotenv()
@@ -16,62 +18,25 @@ llm = ChatOpenAI(
 )
 
 
-structured_llm = llm.with_structured_output(
-    ExtractedObservation
+source = SourceReference(
+    document_id="invoice-001",
+    page=2,
+    text="Water Usage: 1250 cbm",
+    bounding_box=BoundingBox(
+        left=0.62,
+        top=0.41,
+        width=0.14,
+        height=0.04
+    )
 )
 
 
-prompt = """
-Extract the water observation from the following document data.
-
-Do not invent any information.
-Use only the provided document data.
-
-DOCUMENT ID:
-invoice-001
-
-PAGE:
-2
-
-TEXT:
-Water Usage: 1250 cbm
-
-BOUNDING BOX:
-left=0.62
-top=0.41
-width=0.14
-height=0.04
-"""
+service = ExtractionService(llm)
 
 
-result = structured_llm.invoke(prompt)
+result = service.extract(source)
 
 
-print("Result:")
-print(result)
-
-
-print("\nType:")
-print(type(result))
-
-
-print("\nValue:")
-print(result.value)
-
-
-print("\nUnit:")
-print(result.unit.value)
-
-
-print("\nSource text:")
-print(result.source.text)
-
-
-print("\nBounding box:")
-print(result.source.bounding_box)
-
-
-print("\nJSON:")
 print(
     result.model_dump_json(
         indent=2
