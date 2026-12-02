@@ -1,29 +1,31 @@
 from pydantic import BaseModel, Field
 
+from src.models.unit import Unit
+
+
 class ExtractedObservation(BaseModel):
-    value: float = Field(ge=0)
+    value: float = Field(
+        ge=0,
+        description="Numeric value extracted from the source"
+    )
 
-    unit: str = Field(min_length=1)
+    unit: Unit
 
-    source_text: str = Field(min_length=1)
+    source_text: str = Field(
+        min_length=1,
+        description="Verbatim text supporting the extracted value"
+    )
 
-    page: int = Field(ge=1)
+    page: int = Field(
+        ge=1,
+        description="Page containing the extracted value"
+    )
 
-    confidence: float = Field(
+    confidence: float | None = Field(
         default=None,
         ge=0,
-        le=1
+        le=1,
+        description="Extraction confidence between 0 and 1"
     )
+
     requires_review: bool = False
-
-observation = ExtractedObservation(
-    value=1250,
-    unit="m3",
-    source_text="Total water consumption: 1250 m3",
-    page=2,
-    confidence=0.97
-)
-
-print(observation)
-
-print(observation.model_dump_json())
