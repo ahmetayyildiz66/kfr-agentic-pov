@@ -1,12 +1,19 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class ExtractedObservation(BaseModel):
-    value: float
-    unit: str
-    source_text: str
-    page: int
+    value: float = Field(ge=0)
 
-    confidence: float | None = None
+    unit: str = Field(min_length=1)
+
+    source_text: str = Field(min_length=1)
+
+    page: int = Field(ge=1)
+
+    confidence: float = Field(
+        default=None,
+        ge=0,
+        le=1
+    )
     requires_review: bool = False
 
 observation = ExtractedObservation(
