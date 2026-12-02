@@ -1,25 +1,11 @@
-from src.models.extracted_observation import ExtractedObservation
+from src.models.bounding_box import BoundingBox
 
 
-observation = ExtractedObservation(
-    value=1250,
-    unit="cbm",
-
-    source={
-        "document_id": "invoice-001",
-        "page": 2,
-        "text": "Water Usage: 1250 cbm",
-
-        "bounding_box": {
-            "left": 0.62,
-            "top": 0.41,
-            "width": 0.14,
-            "height": 0.04
-        }
-    },
-
-    confidence=0.97
+invalid_box = BoundingBox(
+    left=0.9,
+    top=0.4,
+    width=0.3,
+    height=0.1
 )
 
-
-print(observation)
+print(invalid_box)
