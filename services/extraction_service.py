@@ -1,5 +1,6 @@
 from langchain_openai import ChatOpenAI
 
+from src.exceptions.extraction_error import ExtractionError
 from src.models.extracted_observation import ExtractedObservation
 from src.models.source_reference import SourceReference
 
@@ -7,8 +8,12 @@ from src.models.source_reference import SourceReference
 class ExtractionService:
 
     def __init__(self, llm: ChatOpenAI):
-        self.structured_llm = llm.with_structured_output(
-            ExtractedObservation
+        self.structured_llm = (
+            llm
+            .with_structured_output(ExtractedObservation)
+            .with_retry(
+                stop_after_attempt=3
+            )
         )
 
     def extract(
@@ -16,7 +21,24 @@ class ExtractionService:
         source: SourceReference
     ) -> ExtractedObservation:
 
-        prompt = f"""
+        prompt = self._build_prompt(source)
+
+        try:
+            return self.structured_llm.invoke(prompt)
+
+        except Exception as error:
+            raise ExtractionError(
+                f"Extraction failed for document "
+                f"{source.document_id}, "
+                f"page {source.page}"
+            ) from error
+
+    def _build_prompt(
+        self,
+        source: SourceReference
+    ) -> str:
+
+        return f"""
         Extract the water observation from the following document data.
 
         Do not invent any information.
@@ -37,5 +59,3 @@ class ExtractionService:
         width={source.bounding_box.width}
         height={source.bounding_box.height}
         """
-
-        return self.structured_llm.invoke(prompt)
