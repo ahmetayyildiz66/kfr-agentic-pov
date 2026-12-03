@@ -1,0 +1,12 @@
+{
+  "site_id": "demo-site",
+  "formulas": {
+    "discharge_from_withdrawal": {
+      "formula_id": "discharge_from_withdrawal",
+      "version": "v1",
+      "operation": "multiply",
+      "factor": "0.80",
+      "output_unit": "m3"
+    }
+  }
+}

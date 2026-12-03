@@ -14,6 +14,9 @@ class CalculationTrace(BaseModel):
     inputs: list[CalculationInput] = Field(
         min_length=1
     )
+    formula_id: str | None = None
+
+    formula_operation: str | None = None
 
     factor: Decimal | None = None
 
