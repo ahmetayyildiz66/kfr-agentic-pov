@@ -1,0 +1,10 @@
+{
+  "version": "water-units-v1",
+  "target_unit": "m3",
+  "conversions": {
+    "m3": "1",
+    "cbm": "1",
+    "us_gallon": "0.003785411784",
+    "ccf": "2.8316846592"
+  }
+}
